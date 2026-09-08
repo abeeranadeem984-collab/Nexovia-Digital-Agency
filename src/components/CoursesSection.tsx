@@ -26,7 +26,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onEnrollCourse }
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const categories = ['All', 'CRM & Automation', 'E-Commerce', 'Development', 'Design', 'Content', 'Freelancing'];
+  const categories = ['All', 'Marketing', 'CRM & Automation', 'E-Commerce', 'Development', 'Design', 'Content', 'Freelancing'];
 
   const filteredCourses = COURSES_DATA.filter((course) => {
     const matchesCategory = selectedCategory === 'All' || course.category === selectedCategory;
@@ -130,7 +130,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onEnrollCourse }
                   {isEbayPremium && (
                     <div className="bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-600 text-slate-950 text-xs font-black uppercase tracking-wider py-1.5 px-4 text-center flex items-center justify-center gap-1.5 shadow-sm">
                       <Star className="w-3.5 h-3.5 fill-current text-slate-950" />
-                      <span>Advanced Premium Course — High Demand</span>
+                      <span>{course.badge || 'Practical Freelancing & Selling Training'}</span>
                       <Star className="w-3.5 h-3.5 fill-current text-slate-950" />
                     </div>
                   )}

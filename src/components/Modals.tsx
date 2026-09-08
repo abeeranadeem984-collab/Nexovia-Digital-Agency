@@ -214,9 +214,21 @@ export const CourseEnrollmentModal: React.FC<{
               <div className="text-xs text-gray-500 font-semibold pt-0.5 flex flex-wrap items-center gap-2">
                 <span>Duration: {course.duration}</span>
                 <span>•</span>
-                <span>Fee: {course.pricePKR || `$${course.price}`}</span>
+                <span className="text-blue-600 dark:text-blue-400 font-bold">Fee: {course.pricePKR || `$${course.price}`}</span>
                 <span>•</span>
                 <span className="text-gray-700 dark:text-gray-300 font-bold">Trainer: {course.instructor}</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                {course.certificate && (
+                  <span className="text-[10px] bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-300/60 dark:border-amber-800/60 px-2 py-0.5 rounded-md font-bold flex items-center gap-1">
+                    <Award className="w-3 h-3 text-amber-500" />
+                    <span>Verified Certificate Included</span>
+                  </span>
+                )}
+                <span className="text-[10px] bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-800/60 px-2 py-0.5 rounded-md font-bold flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                  <span>1-on-1 Mentorship Included</span>
+                </span>
               </div>
             </div>
           </div>
@@ -259,7 +271,7 @@ export const CourseEnrollmentModal: React.FC<{
 
           <a
             href={`https://wa.me/923476811866?text=${encodeURIComponent(
-              `Hello Nexovia Digital, I want to enroll in ${course.name}. Please send me the payment details and course information.`
+              `Hello Nexovia Digital, I want to enroll in ${course.name} (${course.pricePKR || `$${course.price}`}). Please send me the payment details and course information.`
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -377,7 +389,7 @@ export const CourseEnrollmentModal: React.FC<{
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a
                   href={`https://wa.me/923476811866?text=${encodeURIComponent(
-                    `Assalam o Alaikum! I want to enroll in ${course.name}. Please share the payment details and enrollment procedure.`
+                    `Assalam o Alaikum! I want to enroll in ${course.name} (${course.pricePKR || `$${course.price}`}). Please share the payment details and enrollment procedure.`
                   )}`}
                   target="_blank"
                   rel="noreferrer"

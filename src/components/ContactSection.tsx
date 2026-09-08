@@ -252,22 +252,24 @@ export const ContactSection: React.FC = () => {
                     className="w-full px-4 py-3 text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl focus:outline-none focus:border-blue-500 text-gray-900 dark:text-white font-sans"
                   >
                     <optgroup label="Paid Courses (1 Month)">
+                      <option value="GoHighLevel & CRM Course">GoHighLevel & CRM (PKR 5,000)</option>
+                      <option value="eBay Course">eBay Selling & Freelancing (PKR 5,000)</option>
+                      <option value="Fiverr Freelancing Course">Fiverr Freelancing (PKR 5,000)</option>
+                      <option value="Social Media Marketing Course">Social Media Marketing (PKR 2,500)</option>
+                      <option value="Content Writing Course">Content Writing (PKR 2,500)</option>
+                      <option value="WordPress Course">WordPress Web Development (PKR 2,500)</option>
+                      <option value="Graphic Designing Course">Graphic Designing (PKR 2,500)</option>
+                      <option value="Canva Masterclass Course">Canva Designing (PKR 2,500)</option>
+                      <option value="PDF Designing Course">PDF Designing & Formatting (PKR 2,500)</option>
+                      <option value="YouTube Course">YouTube Channel Creation & Growth (PKR 2,500)</option>
                       <option value="Digital Marketing Course">Digital Marketing</option>
-                      <option value="Social Media Marketing Course">Social Media Marketing</option>
                       <option value="Meta Ads Course">Meta Ads</option>
                       <option value="Google Ads Course">Google Ads</option>
                       <option value="SEO Course">SEO</option>
-                      <option value="Graphic Designing Course">Graphic Designing</option>
-                      <option value="Canva Masterclass Course">Canva Masterclass</option>
                       <option value="Web Development Course">Web Development</option>
-                      <option value="WordPress Course">WordPress</option>
-                      <option value="Fiverr Freelancing Course">Fiverr Freelancing</option>
                       <option value="Upwork Freelancing Course">Upwork Freelancing</option>
                       <option value="Amazon VA Course">Amazon VA</option>
-                      <option value="eBay Course">eBay</option>
-                      <option value="Content Writing Course">Content Writing</option>
                       <option value="Video Editing Course">Video Editing</option>
-                      <option value="YouTube Automation Course">YouTube Automation</option>
                     </optgroup>
                     <optgroup label="Agency Services">
                       <option value="Website Development Service">Website Development</option>
