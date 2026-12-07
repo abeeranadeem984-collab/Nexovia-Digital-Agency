@@ -126,7 +126,7 @@ export const MetricsSection: React.FC<{
       icon: GraduationCap,
       badge: 'Online Academy',
       color: 'from-purple-500 to-pink-600',
-      description: 'Empowerment through practical, career-focused online courses in Fiverr Freelancing, eBay Selling, GoHighLevel CRM, Graphic Designing, and WordPress.',
+      description: 'Empowerment through practical, career-focused online courses in Full Stack Web Development, Social Media Marketing, eBay, GoHighLevel CRM, Graphic Design, and Canva.',
     },
     {
       id: 'ad-revenue',

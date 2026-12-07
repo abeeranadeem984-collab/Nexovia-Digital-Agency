@@ -1,6 +1,6 @@
 import React from 'react';
-import { Target, Eye, ShieldCheck, Zap, Award, CheckCircle2, MapPin, Mail, Phone, GraduationCap, Briefcase, Sparkles, Heart, BookOpen, Code, PenTool, Layout, Globe, UserCheck } from 'lucide-react';
-import { COMPANY_INFO, MANAGER_INFO } from '../data/agencyData';
+import { Target, Eye, ShieldCheck, CheckCircle2, MapPin, Mail, Phone, GraduationCap, Briefcase, Sparkles, Heart, BookOpen } from 'lucide-react';
+import { COMPANY_INFO } from '../data/agencyData';
 
 interface AboutSectionProps {
   openConsultationModal: () => void;
@@ -77,7 +77,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ openConsultationModa
                   <strong>Abeera Nadeem Bajwa</strong> is a visionary digital entrepreneur hailing from <strong>Sialkot, Punjab, Pakistan</strong>. Driven by ambition and a passion for technology, she established <strong>Nexovia Digital</strong> as a multi-purpose platform designed to empower individuals and businesses alike.
                 </p>
                 <p>
-                  Her platform uniquely integrates key growth pillars: an <strong>Online Academy</strong> empowering students with high-income digital skills, a full-service <strong>Digital Marketing & Web Engineering Agency</strong> scaling client revenue, and an authoritative <strong>Growth Blog & SEO Research Center</strong>.
+                  Her platform uniquely integrates key growth pillars: an <strong>Online Academy</strong> empowering students with high-income digital skills, a full-service <strong>Digital Marketing & Web Engineering Agency</strong> scaling client revenue, and dedicated <strong>1-on-1 Mentorship & Career Support</strong>.
                 </p>
               </div>
 
@@ -102,9 +102,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ openConsultationModa
                 <div className="p-3.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 space-y-1">
                   <div className="flex items-center gap-2 text-emerald-300 font-bold text-xs">
                     <BookOpen className="w-4 h-4 text-emerald-400" />
-                    <span>Growth Blog</span>
+                    <span>Mentorship</span>
                   </div>
-                  <p className="text-[11px] text-gray-300">SEO, Meta Ads & AI strategy research</p>
+                  <p className="text-[11px] text-gray-300">Hands-on projects & career guidance</p>
                 </div>
               </div>
 
@@ -125,120 +125,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ openConsultationModa
                   <Phone className="w-5 h-5 text-emerald-400 shrink-0 group-hover/contact:scale-110 transition-transform" />
                   <span className="text-white font-bold tracking-wide">{COMPANY_INFO.phone}</span>
                 </a>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        {/* 2. MANAGER SPOTLIGHT: HIMANI BHANDARI (PLACED BELOW FOUNDER) */}
-        <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden border border-indigo-800/50">
-          <div className="absolute -left-20 -top-20 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
-            
-            {/* MANAGER IMAGE PORTRAIT */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative group w-full max-w-md">
-                <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500 via-indigo-500 to-blue-500 rounded-3xl blur-md opacity-80 group-hover:opacity-100 transition duration-300"></div>
-                <div className="relative rounded-2xl overflow-hidden bg-gray-900 border-2 border-white/20 aspect-4/5 shadow-2xl">
-                  <img
-                    src={MANAGER_INFO.image}
-                    alt={MANAGER_INFO.name}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 space-y-1">
-                    <span className="text-xs font-extrabold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
-                      <UserCheck className="w-3.5 h-3.5" />
-                      {MANAGER_INFO.title}
-                    </span>
-                    <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-white">
-                      {MANAGER_INFO.name}
-                    </h3>
-                    <p className="text-xs text-gray-300 font-medium">
-                      Operations, Content & UI/UX Management Lead
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* MANAGER BIOGRAPHY & SKILLS */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold tracking-wider uppercase">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Meet Our Manager</span>
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-white leading-tight">
-                About Himani Bhandari
-              </h2>
-
-              <p className="text-sm sm:text-base text-gray-200 leading-relaxed font-sans">
-                {MANAGER_INFO.bio}
-              </p>
-
-              {/* MANAGER CORE SKILLS DISPLAY */}
-              <div className="space-y-3 pt-2">
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                  <Award className="w-4 h-4" />
-                  Manager Core Expertise & Skills
-                </h4>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 flex items-start gap-3">
-                    <div className="p-2 rounded-xl bg-blue-500/20 text-blue-400 shrink-0">
-                      <PenTool className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-white">Digital Copywriting</div>
-                      <div className="text-[11px] text-gray-300">High-converting ad copy, landing pages & sales text</div>
-                    </div>
-                  </div>
-
-                  <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 flex items-start gap-3">
-                    <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400 shrink-0">
-                      <Globe className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-white">Web Content Creation</div>
-                      <div className="text-[11px] text-gray-300">Engaging website copy, SEO blogs & brand messaging</div>
-                    </div>
-                  </div>
-
-                  <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 flex items-start gap-3">
-                    <div className="p-2 rounded-xl bg-purple-500/20 text-purple-400 shrink-0">
-                      <Layout className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-white">UI/UX Design + Idea</div>
-                      <div className="text-[11px] text-gray-300">User experience prototyping & creative direction</div>
-                    </div>
-                  </div>
-
-                  <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 flex items-start gap-3">
-                    <div className="p-2 rounded-xl bg-orange-500/20 text-orange-400 shrink-0">
-                      <Code className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-white">Programming Basics</div>
-                      <div className="text-[11px] text-gray-300">Technical Web HTML/CSS/JS fundamentals & logic</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <button
-                  onClick={openConsultationModal}
-                  className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition-all shadow-lg flex items-center gap-2"
-                >
-                  <Briefcase className="w-4 h-4" />
-                  <span>Connect With Management</span>
-                </button>
               </div>
             </div>
 
@@ -319,31 +205,31 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ openConsultationModa
               </ul>
             </div>
 
-            {/* PILLAR 3: THOUGHT LEADERSHIP & GROWTH BLOG */}
+            {/* PILLAR 3: 1-ON-1 MENTORSHIP & CAREER SUPPORT */}
             <div className="p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl space-y-4 hover:border-emerald-500 dark:hover:border-emerald-500 transition-all group flex flex-col justify-between h-full">
               <div className="space-y-4">
                 <div className="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <BookOpen className="w-7 h-7" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-gray-900 dark:text-white">
-                  3. Growth Research & SEO Blog
+                  3. 1-on-1 Mentorship & Career Support
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Authoritative digital marketing publications and technical guides. We publish actionable strategies on Meta Ads scaling, Google Gemini SEO, Generative Engine Optimization, and high-converting web design.
+                  Dedicated instructor support, live Q&A sessions, and freelance career guidance to help students turn practical skills into real client income and portfolio projects.
                 </p>
               </div>
               <ul className="space-y-2 text-xs font-semibold text-gray-700 dark:text-gray-300 pt-4 border-t border-gray-100 dark:border-gray-800">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Meta & Google Paid Media Scaling</span>
+                  <span>Direct Instructor Feedback</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Google Gemini & AI Search Engine SEO</span>
+                  <span>Client Hunting & Portfolio Building</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Conversion Rate Optimization (CRO)</span>
+                  <span>Lifetime Recording Access</span>
                 </li>
               </ul>
             </div>

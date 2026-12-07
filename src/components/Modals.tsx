@@ -1,104 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { X, CheckCircle2, Phone, MessageSquare, Send, Calendar, Award, Play, Pause, Star, Clock, User, ArrowRight, ShieldCheck, Volume2, VolumeX, Maximize2, RotateCcw, Upload, Link, Sparkles, TrendingUp, GraduationCap, ShoppingBag, Video } from 'lucide-react';
-import { Service, Course, PortfolioItem, BlogPost } from '../types';
+import React, { useState, useEffect } from 'react';
+import { X, CheckCircle2, MessageSquare, Award, Play, Pause, ArrowRight, ShieldCheck, Volume2, VolumeX, Upload, Link, Sparkles, TrendingUp, GraduationCap, RotateCcw, Video } from 'lucide-react';
+import { Course, PortfolioItem } from '../types';
 import { COMPANY_INFO } from '../data/agencyData';
-import { DynamicIcon } from './DynamicIcon';
+import { submitStudentForm } from '../utils/emailNotification';
 
-/* 1. SERVICE DETAIL MODAL */
-export const ServiceDetailModal: React.FC<{
-  service: Service | null;
-  onClose: () => void;
-  openConsultationModal: () => void;
-}> = ({ service, onClose, openConsultationModal }) => {
-  if (!service) return null;
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#0c1017] border border-gray-200 dark:border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col justify-between">
-        
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        <div className="overflow-y-auto space-y-6 pr-2">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-              <DynamicIcon name={service.iconName} className="w-6 h-6" />
-            </div>
-            <div>
-              <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">
-                {service.category}
-              </span>
-              <h3 className="font-heading text-2xl font-bold text-gray-900 dark:text-white">
-                {service.title}
-              </h3>
-            </div>
-          </div>
-
-          <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-            {service.fullDescription}
-          </p>
-
-          <div className="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 text-xs">
-            <strong className="text-blue-700 dark:text-blue-300 font-bold block mb-1">
-              Ideal Target Profile:
-            </strong>
-            <span className="text-gray-700 dark:text-gray-300">{service.idealFor}</span>
-          </div>
-
-          <div className="space-y-2">
-            <h4 className="font-heading text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
-              Key Service Deliverables:
-            </h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {service.keyDeliverables.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-300">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <h4 className="font-heading text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
-              Implementation Process:
-            </h4>
-            <div className="space-y-2">
-              {service.processSteps.map((step, idx) => (
-                <div key={idx} className="flex items-center gap-3 text-xs text-gray-600 dark:text-gray-300">
-                  <span className="w-5 h-5 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-[10px] shrink-0">
-                    {idx + 1}
-                  </span>
-                  <span>{step}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="pt-6 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between gap-4 mt-4">
-          <button
-            onClick={() => {
-              onClose();
-              openConsultationModal();
-            }}
-            className="w-full py-3 px-6 text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
-          >
-            <span>Book Strategy Session for {service.title}</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-
-      </div>
-    </div>
-  );
-};
-
-/* 2. COURSE ENROLLMENT MODAL */
+/* 1. COURSE ENROLLMENT MODAL */
 export const CourseEnrollmentModal: React.FC<{
   course: Course | null;
   onClose: () => void;
@@ -124,32 +30,7 @@ export const CourseEnrollmentModal: React.FC<{
     setErrorMessage('');
 
     try {
-      const response = await fetch('/api/enrollments', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          studentName: studentName.trim(),
-          studentEmail: studentEmail.trim(),
-          studentPhone: studentPhone.trim(),
-          message: studentMessage.trim(),
-          courseName: course.name,
-          courseDuration: course.duration,
-          courseFee: course.pricePKR || `$${course.price}`,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setSubmitted(true);
-      } else {
-        setErrorMessage(data.error || 'Failed to submit course registration. Please try again.');
-      }
-    } catch (err) {
-      console.error('Error submitting enrollment:', err);
-      // Fallback: Store locally if backend is temporarily unreachable
-      const fallbackRecord = {
-        id: 'enr_' + Date.now(),
+      await submitStudentForm({
         studentName: studentName.trim(),
         studentEmail: studentEmail.trim(),
         studentPhone: studentPhone.trim(),
@@ -157,15 +38,12 @@ export const CourseEnrollmentModal: React.FC<{
         courseName: course.name,
         courseDuration: course.duration,
         courseFee: course.pricePKR || `$${course.price}`,
-        registrationDateFormatted: new Date().toLocaleString(),
-        status: 'Pending Payment Contact',
-      };
-      try {
-        const stored = JSON.parse(localStorage.getItem('nexovia_enrollments') || '[]');
-        stored.unshift(fallbackRecord);
-        localStorage.setItem('nexovia_enrollments', JSON.stringify(stored));
-      } catch (e) {}
+        source: 'Course Enrollment Modal',
+      });
       setSubmitted(true);
+    } catch (err) {
+      console.error('Error submitting enrollment:', err);
+      setErrorMessage('Failed to submit course registration. Please try again or contact us on WhatsApp.');
     } finally {
       setIsSubmitting(false);
     }
@@ -414,26 +292,42 @@ export const CourseEnrollmentModal: React.FC<{
   );
 };
 
-/* 3. CONSULTATION MODAL */
+/* 2. CONSULTATION MODAL */
 export const ConsultationModal: React.FC<{
   isOpen: boolean;
   onClose: () => void;
 }> = ({ isOpen, onClose }) => {
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const text = encodeURIComponent(
-      `Hi Abeera Nadeem Bajwa,\n\nI would like to book a 1-on-1 Strategy Call.\nName: ${name}\nWhatsApp: ${phone}`
-    );
-    window.open(`https://wa.me/${COMPANY_INFO.whatsappClean || '923476811866'}?text=${text}`, '_blank');
+    if (!name.trim() || !phone.trim() || !email.trim()) return;
+    setIsSubmitting(true);
+
+    await submitStudentForm({
+      studentName: name.trim(),
+      studentEmail: email.trim(),
+      studentPhone: phone.trim(),
+      courseName: '1-on-1 Strategy Call / Consultation',
+      courseDuration: 'Consultation',
+      courseFee: 'Free',
+      message: 'Requested a 1-on-1 strategy consultation slot.',
+      source: 'Consultation Modal',
+    });
+
+    setIsSubmitting(false);
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
+      setName('');
+      setEmail('');
+      setPhone('');
       onClose();
     }, 4000);
   };
@@ -477,6 +371,18 @@ export const ConsultationModal: React.FC<{
               </div>
 
               <div className="space-y-1">
+                <label className="text-xs font-bold uppercase text-gray-700 dark:text-gray-300">Email Address *</label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="e.g. yourname@gmail.com"
+                  className="w-full px-3.5 py-2.5 text-xs bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl focus:outline-none focus:border-blue-500 text-gray-900 dark:text-white"
+                />
+              </div>
+
+              <div className="space-y-1">
                 <label className="text-xs font-bold uppercase text-gray-700 dark:text-gray-300">WhatsApp Number *</label>
                 <input
                   type="tel"
@@ -490,9 +396,10 @@ export const ConsultationModal: React.FC<{
 
               <button
                 type="submit"
-                className="w-full py-3 px-4 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                disabled={isSubmitting}
+                className="w-full py-3 px-4 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                <span>Reserve Consultation Slot</span>
+                <span>{isSubmitting ? 'Submitting...' : 'Reserve Consultation Slot'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
@@ -501,7 +408,7 @@ export const ConsultationModal: React.FC<{
               <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
               <h4 className="font-heading text-lg font-bold">Consultation Slot Reserved!</h4>
               <p className="text-xs">
-                We will confirm your calendar slot on WhatsApp at {phone} within 30 minutes.
+                Thank you! Your request has been emailed to our team. We will contact you on WhatsApp at {phone} shortly.
               </p>
             </div>
           )}
@@ -733,7 +640,7 @@ export const VideoPlayerModal: React.FC<{
               {currentScene === 2 && (
                 <div className="inline-flex items-center gap-2 bg-purple-950/90 border border-purple-800/80 px-4 py-2 rounded-2xl text-purple-300 text-xs font-bold">
                   <GraduationCap className="w-4 h-4 text-purple-400" />
-                  <span>Rs. 3,500 - 5,000 PKR Masterclasses • Certificates Included</span>
+                  <span>PKR 5,000 - 10,000 Masterclasses • Certificates Included</span>
                 </div>
               )}
 
@@ -976,147 +883,7 @@ export const ProjectDetailModal: React.FC<{
   );
 };
 
-/* 7. BLOG ARTICLE MODAL */
-function renderFormattedText(text: string) {
-  const parts = text.split(/(\*\*.*?\*\*)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
-      return (
-        <strong key={i} className="font-bold text-gray-900 dark:text-white">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-    return part;
-  });
-}
-
-export const BlogArticleModal: React.FC<{
-  post: BlogPost | null;
-  onClose: () => void;
-  openConsultationModal?: () => void;
-}> = ({ post, onClose, openConsultationModal }) => {
-  if (!post) return null;
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="relative w-full max-w-3xl bg-white dark:bg-[#0c1017] border border-gray-200 dark:border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-        
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 z-10 p-2.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors shadow-xs"
-          aria-label="Close modal"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        <div className="overflow-y-auto space-y-6 pr-2">
-          <div className="relative rounded-2xl overflow-hidden">
-            <img
-              src={post.image}
-              alt={post.title}
-              className="w-full aspect-16/9 object-cover"
-            />
-            <span className="absolute top-4 left-4 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-lg shadow-md">
-              {post.category}
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-gray-500 dark:text-gray-400">
-              <span className="text-blue-600 dark:text-blue-400 font-bold">{post.date}</span>
-              <span>•</span>
-              <span>{post.readTime}</span>
-              <span>•</span>
-              <span>By {post.author}</span>
-            </div>
-
-            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight leading-tight">
-              {post.title}
-            </h2>
-          </div>
-
-          <div className="space-y-4 text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed border-t border-gray-200 dark:border-gray-800 pt-6">
-            {post.content.map((paragraph, idx) => {
-              if (paragraph.startsWith('### ')) {
-                const headingText = paragraph.replace('### ', '');
-                const hLower = headingText.toLowerCase();
-                if (hLower.includes('need help') || hLower.includes('ready to') || hLower.includes('book a free strategy')) {
-                  return (
-                    <div key={idx} className="mt-8 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-blue-900/60 via-indigo-950/80 to-slate-900 border border-blue-500/40 text-center space-y-4 shadow-2xl">
-                      <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
-                        Strategy Consultation
-                      </div>
-                      <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-white">
-                        {headingText}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
-                        At Nexovia Digital, we engineer custom growth funnels, AI-driven SEO architectures, and high-converting performance marketing campaigns for growing brands.
-                      </p>
-                      <button
-                        onClick={() => {
-                          onClose();
-                          if (openConsultationModal) {
-                            openConsultationModal();
-                          } else {
-                            const contactElem = document.getElementById('contact-section');
-                            if (contactElem) contactElem.scrollIntoView({ behavior: 'smooth' });
-                          }
-                        }}
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-blue-600/30 transition-all hover:scale-105 cursor-pointer"
-                      >
-                        <span>👉 Book a Free Strategy Call with Our Agency Team Today</span>
-                      </button>
-                    </div>
-                  );
-                }
-                return (
-                  <h3 key={idx} className="font-heading text-lg sm:text-xl font-bold text-gray-900 dark:text-white pt-4 pb-1 border-b border-gray-100 dark:border-gray-800">
-                    {headingText}
-                  </h3>
-                );
-              }
-
-              if (paragraph.startsWith('- ')) {
-                const bulletText = paragraph.replace('- ', '');
-                return (
-                  <div key={idx} className="flex items-start gap-3 pl-2 py-1 text-xs sm:text-sm text-gray-700 dark:text-gray-300">
-                    <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 shrink-0" />
-                    <div className="flex-1">{renderFormattedText(bulletText)}</div>
-                  </div>
-                );
-              }
-
-              if (paragraph.includes('At Nexovia Digital, we')) {
-                return null;
-              }
-
-              return (
-                <p key={idx} className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-                  {renderFormattedText(paragraph)}
-                </p>
-              );
-            })}
-          </div>
-
-          {/* TAGS */}
-          {post.tags && post.tags.length > 0 && (
-            <div className="pt-4 border-t border-gray-200 dark:border-gray-800 flex flex-wrap gap-2">
-              {post.tags.map((tag, tIdx) => (
-                <span key={tIdx} className="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs font-semibold">
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-
-      </div>
-    </div>
-  );
-};
-
-/* 7. ADMISSIONS & REGISTRATIONS DASHBOARD MODAL FOR SITE OWNER */
+/* 5. ADMISSIONS & REGISTRATIONS DASHBOARD MODAL FOR SITE OWNER */
 export const AdmissionsDashboardModal: React.FC<{
   isOpen: boolean;
   onClose: () => void;

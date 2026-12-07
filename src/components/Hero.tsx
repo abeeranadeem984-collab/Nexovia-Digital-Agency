@@ -10,7 +10,6 @@ import {
   VolumeX,
   Maximize2,
   CheckCircle2,
-  UserCheck,
   MessageSquare,
   BookOpen,
   Briefcase,
@@ -19,7 +18,7 @@ import {
   Headphones
 } from 'lucide-react';
 import { PageTab } from '../types';
-import { COMPANY_INFO, MANAGER_INFO, CLIENT_LOGOS } from '../data/agencyData';
+import { COMPANY_INFO, CLIENT_LOGOS } from '../data/agencyData';
 
 interface HeroProps {
   setActiveTab: (tab: PageTab) => void;
@@ -61,15 +60,6 @@ export const Hero: React.FC<HeroProps> = ({
     },
     {
       id: 2,
-      badge: 'Agency Management',
-      title: 'Himani Bhandari',
-      subtitle: 'Agency Manager • Digital Copywriting, Web Content & UI/UX Design',
-      narration: 'Meet Himani Bhandari, Agency Manager at Nexovia Digital leading copywriting, web content, and UI/UX design strategy.',
-      bgImage: MANAGER_INFO.image,
-      isManagerProfile: true,
-    },
-    {
-      id: 3,
       badge: 'Core Focus Areas',
       title: 'Professional Services & Practical Training',
       subtitle: 'Helping businesses scale their reach and helping individuals master high-demand digital skills.',
@@ -78,7 +68,7 @@ export const Hero: React.FC<HeroProps> = ({
       isPillars: true,
     },
     {
-      id: 4,
+      id: 3,
       badge: 'Consultation & Inquiries',
       title: 'Discuss Your Project or Course Plan',
       subtitle: 'Connect with our team to explore digital marketing services or career-ready skill programs.',
@@ -201,26 +191,27 @@ export const Hero: React.FC<HeroProps> = ({
           {/* THREE MAIN CTA BUTTONS */}
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-4">
             
-            {/* 1. EXPLORE SERVICES */}
-            <button
-              id="hero-explore-services-btn"
-              type="button"
-              onClick={() => setActiveTab('services')}
-              className="px-6 py-3.5 text-sm sm:text-base font-extrabold text-slate-950 bg-amber-400 hover:bg-amber-300 active:bg-amber-500 rounded-xl shadow-lg shadow-amber-400/20 transition-all hover:-translate-y-0.5 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-amber-300 focus:ring-offset-2 focus:ring-offset-blue-950 cursor-pointer"
-            >
-              <span>Explore Services</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-
-            {/* 2. VIEW COURSES */}
+            {/* 1. VIEW COURSES */}
             <button
               id="hero-view-courses-btn"
               type="button"
               onClick={() => setActiveTab('courses')}
-              className="px-6 py-3.5 text-sm sm:text-base font-bold text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-xl shadow-sm backdrop-blur-md transition-all hover:-translate-y-0.5 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-blue-950 cursor-pointer"
+              className="px-6 py-3.5 text-sm sm:text-base font-extrabold text-slate-950 bg-amber-400 hover:bg-amber-300 active:bg-amber-500 rounded-xl shadow-lg shadow-amber-400/20 transition-all hover:-translate-y-0.5 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-amber-300 focus:ring-offset-2 focus:ring-offset-blue-950 cursor-pointer"
             >
               <BookOpen className="w-4 h-4" aria-hidden="true" />
-              <span>View Courses</span>
+              <span>View Courses & Pricing</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+
+            {/* 2. ENROLL / CONTACT */}
+            <button
+              id="hero-contact-cta-btn"
+              type="button"
+              onClick={() => setActiveTab('contact')}
+              className="px-6 py-3.5 text-sm sm:text-base font-bold text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-xl shadow-sm backdrop-blur-md transition-all hover:-translate-y-0.5 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-blue-950 cursor-pointer"
+            >
+              <GraduationCap className="w-4 h-4" aria-hidden="true" />
+              <span>Enroll Now</span>
             </button>
 
             {/* 3. CHAT ON WHATSAPP */}
@@ -249,22 +240,15 @@ export const Hero: React.FC<HeroProps> = ({
 
             <div className="flex flex-col items-center justify-center space-y-4">
               
-              {/* LEADERSHIP & MANAGEMENT PHOTO CARD */}
+              {/* FOUNDER LEADERSHIP PHOTO CARD */}
               <div className="flex items-center gap-3 w-full p-3.5 rounded-2xl bg-blue-950/80 border border-blue-800/80 text-left">
-                <div className="flex -space-x-3 shrink-0">
+                <div className="shrink-0">
                   <img
                     src={COMPANY_INFO.ownerImage}
                     alt="Abeera Nadeem Bajwa - Founder & Managing Director of Nexovia Digital"
                     referrerPolicy="no-referrer"
-                    className="w-12 h-12 rounded-xl object-cover border-2 border-blue-400 shadow-md relative z-20"
+                    className="w-12 h-12 rounded-xl object-cover border-2 border-blue-400 shadow-md"
                     title="Founder & Managing Director: Abeera Nadeem Bajwa"
-                  />
-                  <img
-                    src={MANAGER_INFO.image}
-                    alt="Himani Bhandari - Agency Manager at Nexovia Digital"
-                    referrerPolicy="no-referrer"
-                    className="w-12 h-12 rounded-xl object-cover border-2 border-emerald-400 shadow-md relative z-10"
-                    title={`Agency Manager: ${MANAGER_INFO.name}`}
                   />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -274,10 +258,6 @@ export const Hero: React.FC<HeroProps> = ({
                   </div>
                   <div className="text-[11px] font-semibold text-slate-300 truncate">
                     Founder & Managing Director, Nexovia Digital
-                  </div>
-                  <div className="text-[11px] font-bold text-emerald-300 flex items-center gap-1 mt-0.5 truncate">
-                    <UserCheck className="w-3 h-3 text-emerald-400 shrink-0" aria-hidden="true" />
-                    <span className="truncate">Manager: {MANAGER_INFO.name}</span>
                   </div>
                 </div>
               </div>
@@ -382,24 +362,8 @@ export const Hero: React.FC<HeroProps> = ({
                   </div>
                 )}
 
-                {/* MANAGER AVATAR BADGE FOR SLIDE 2 */}
+                {/* PILLARS SHOWCASE FOR SLIDE 2 */}
                 {currentSlide === 2 && (
-                  <div className="inline-flex items-center gap-3 bg-slate-900/90 p-2.5 px-4 rounded-2xl border border-emerald-400/50 shadow-2xl backdrop-blur-md mx-auto animate-in zoom-in-95 duration-300">
-                    <img
-                      src={MANAGER_INFO.image}
-                      alt={MANAGER_INFO.name}
-                      referrerPolicy="no-referrer"
-                      className="w-12 h-12 rounded-xl object-cover border-2 border-emerald-400 shadow-md"
-                    />
-                    <div className="text-left">
-                      <div className="text-xs font-bold text-emerald-300">{MANAGER_INFO.name}</div>
-                      <div className="text-[11px] text-slate-300">Agency Manager • Nexovia Digital</div>
-                    </div>
-                  </div>
-                )}
-
-                {/* PILLARS SHOWCASE FOR SLIDE 3 (REPLACED UNVERIFIED METRICS) */}
-                {currentSlide === 3 && (
                   <div className="flex flex-wrap justify-center gap-2 animate-in fade-in duration-300 max-w-md">
                     <div className="bg-blue-950/90 border border-blue-700 p-2 px-3 rounded-xl text-center">
                       <div className="text-xs font-extrabold text-amber-300">Practical Training</div>
@@ -425,7 +389,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </p>
 
                 {/* SLIDE CTA BUTTON */}
-                {(currentSlide === 3 || currentSlide === 4) && (
+                {(currentSlide === 2 || currentSlide === 3) && (
                   <button
                     id="hero-slide-consultation-btn"
                     type="button"

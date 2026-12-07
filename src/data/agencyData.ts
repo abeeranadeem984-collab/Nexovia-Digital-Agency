@@ -1,21 +1,5 @@
-import { Service, Course, PortfolioItem, BlogPost, Testimonial, FAQItem } from '../types';
+import { Course, PortfolioItem, Testimonial, FAQItem } from '../types';
 import abeeraPortrait from '../assets/images/abeera_nadeem_bajwa_1785834732951.jpg';
-import himaniPortrait from '../assets/images/himani_manager_portrait_1787813568593.jpg';
-
-export const MANAGER_INFO = {
-  name: 'Himani Bhandari',
-  title: 'Agency Manager',
-  image: himaniPortrait,
-  bio: 'Himani Bhandari is our dedicated Agency Manager leading strategy, client communications, digital content creation, and UI/UX design concepts at Nexovia Digital. She brings specialized expertise in high-converting copy and web development basics to elevate every agency project.',
-  skills: [
-    'Digital Copywriting',
-    'Web Content Creation',
-    'UI/UX Design + Idea',
-    'Programming Basics'
-  ],
-  email: 'abeeranadeem984@gmail.com',
-  phone: '+92 347 6811866'
-};
 
 export const COMPANY_INFO = {
   name: 'Nexovia Digital',
@@ -45,8 +29,8 @@ export const COMPANY_INFO = {
       icon: 'GraduationCap'
     },
     {
-      title: 'Growth Research & Blog',
-      desc: 'Publishing actionable SEO, AI search engine optimization, Meta Ads scaling, and UI/UX conversion rate optimization insights.',
+      title: '1-on-1 Mentorship & Career Support',
+      desc: 'Providing live Q&A mentorship, freelance client acquisition training, and hands-on portfolio projects.',
       icon: 'BookOpen'
     }
   ],
@@ -120,136 +104,6 @@ export const TRUST_BADGES = [
   }
 ];
 
-export const SERVICES_DATA: Service[] = [
-  {
-    id: 'digital-marketing',
-    title: 'Digital Marketing',
-    category: 'Marketing',
-    iconName: 'TrendingUp',
-    shortDescription: 'Full-funnel digital marketing strategies combining multi-channel paid ads, organic outreach, and conversion tracking to grow your online presence.',
-    fullDescription: 'We develop comprehensive digital marketing campaigns tailored to your specific business objectives. From audience research and funnel architecture to cross-platform execution and analytics tracking, our digital marketing approach helps you build brand authority and generate qualified leads.',
-    keyDeliverables: ['Multi-Channel Marketing Strategy', 'Audience Research & Funnel Mapping', 'Campaign Setup & Optimization', 'Comprehensive Analytics & KPI Tracking'],
-    processSteps: ['Discovery & Goal Setting', 'Audience & Competitor Analysis', 'Campaign Architecture', 'Optimization & Reporting'],
-    idealFor: 'Businesses looking for a cohesive digital marketing strategy across all channels.',
-    popular: true
-  },
-  {
-    id: 'social-media-management',
-    title: 'Social Media Management',
-    category: 'Marketing',
-    iconName: 'Share2',
-    shortDescription: 'Strategic content calendars, engaging post design, caption copywriting, and community management across Instagram, Facebook, and LinkedIn.',
-    fullDescription: 'Build an active, authoritative presence across social networks. We plan monthly content calendars, design visually striking posts and carousels, write persuasive captions, and engage with your community to turn followers into loyal customers.',
-    keyDeliverables: ['Monthly Strategic Content Calendar', 'Custom Visual Graphics & Reels', 'Engaging Captions & Hashtag Research', 'Community & DM Interaction Support'],
-    processSteps: ['Brand Identity Audit', 'Content Strategy Creation', 'Graphic & Video Production', 'Scheduled Publishing & Engagement'],
-    idealFor: 'Brands wanting consistent, professional brand presence across social platforms.'
-  },
-  {
-    id: 'meta-ads',
-    title: 'Meta Ads',
-    category: 'Marketing',
-    iconName: 'Target',
-    shortDescription: 'Data-driven Facebook and Instagram ad campaigns optimized for lead generation, conversions, and scalable return on ad spend.',
-    fullDescription: 'Stop wasting budget on ineffective boosted posts. We build structured Meta advertising funnels with Meta Pixel and CAPI integration, tailored custom audiences, A/B creative testing, and strategic budget scaling.',
-    keyDeliverables: ['Meta Pixel & CAPI Setup', 'Target Audience & Lookalike Modeling', 'High-Converting Ad Creatives & Copy', 'Daily Optimization & Budget Scaling'],
-    processSteps: ['Ad Account Audit', 'Funnel & Audience Design', 'Creative Testing', 'Scale & Retargeting'],
-    idealFor: 'E-commerce stores and service businesses looking for scalable paid leads and sales.',
-    popular: true
-  },
-  {
-    id: 'google-ads',
-    title: 'Google Ads',
-    category: 'Marketing',
-    iconName: 'Search',
-    shortDescription: 'High-intent Google Search, Display, and Performance Max ad campaigns targeting buyers actively searching for your solutions.',
-    fullDescription: 'Reach active buyers at the exact moment of search intent. We manage targeted search campaigns, keyword negative lists, shopping feeds, and smart bidding strategies to maximize your advertising efficiency.',
-    keyDeliverables: ['Search Intent Keyword Research', 'Campaign Setup & Negative Keyword Lists', 'Persuasive Ad Copywriting', 'Conversion Tracking & Smart Bidding'],
-    processSteps: ['Keyword Research', 'Campaign Build', 'Smart Bid Testing', 'Ongoing Optimization'],
-    idealFor: 'Service businesses and e-commerce stores looking for high-intent customer leads.'
-  },
-  {
-    id: 'seo-services',
-    title: 'SEO',
-    category: 'Marketing',
-    iconName: 'Search',
-    shortDescription: 'On-page, technical, and off-page search engine optimization to rank your business higher on Google and drive sustainable organic traffic.',
-    fullDescription: 'Earn sustainable organic traffic and outrank competitors. We perform comprehensive technical audits, optimize on-page structure and content for search intent, and implement ethical link-building strategies.',
-    keyDeliverables: ['Comprehensive Technical SEO Audit', 'Keyword Strategy & Content Architecture', 'On-Page Optimization & Schema Markup', 'Ethical Backlink Acquisition Plan'],
-    processSteps: ['Site Health Audit', 'Keyword Intent Mapping', 'On-Page & Technical Fixes', 'Authority Link Building'],
-    idealFor: 'Businesses seeking long-term organic visibility and lower customer acquisition costs.',
-    popular: true
-  },
-  {
-    id: 'web-development',
-    title: 'Web Development',
-    category: 'Development',
-    iconName: 'Code',
-    shortDescription: 'Modern, responsive, fast-loading custom websites built with clean code, seamless user experience, and conversion-focused design.',
-    fullDescription: 'We engineer modern, secure, and mobile-friendly custom websites tailored to your unique brand requirements. With clean code, lightning-fast load times, and intuitive UI/UX, we ensure your visitors enjoy a seamless browsing experience.',
-    keyDeliverables: ['Fully Responsive Custom Website', 'Clean Frontend & Backend Architecture', 'Performance & Speed Optimization', 'Analytics & Lead Capture Integration'],
-    processSteps: ['Discovery & Requirements', 'Wireframing & UI Prototype', 'Coding & Integration', 'Quality Testing & Launch'],
-    idealFor: 'Businesses that require a high-performing custom digital platform.',
-    popular: true
-  },
-  {
-    id: 'wordpress-development',
-    title: 'WordPress',
-    category: 'Development',
-    iconName: 'Globe',
-    shortDescription: 'Scalable WordPress and WooCommerce websites with custom themes, plugins, robust security, and easy administration.',
-    fullDescription: 'Get a clean, reliable WordPress website that is effortless to update. We create custom WooCommerce e-commerce stores, business portfolios, and blogs equipped with essential security, backup protocols, and speed optimization.',
-    keyDeliverables: ['Custom WordPress Theme Configuration', 'WooCommerce Store & Catalog Setup', 'Essential Security & Backup Plugins', 'Speed & Caching Optimization'],
-    processSteps: ['Domain & Hosting Setup', 'Theme & Layout Customization', 'E-Commerce / Content Integration', 'Client Training'],
-    idealFor: 'E-commerce merchants, corporate sites, and bloggers needing flexible content management.'
-  },
-  {
-    id: 'graphic-design',
-    title: 'Graphic Design',
-    category: 'Design',
-    iconName: 'Palette',
-    shortDescription: 'Creative social media graphics, advertising banners, marketing materials, and digital visuals that command attention.',
-    fullDescription: 'Capture your audience’s attention with professional graphic design. From thumb-stopping social media posts and digital advertising banners to promotional flyers and presentation decks, we craft visual assets that elevate your brand.',
-    keyDeliverables: ['Social Media Banners & Post Graphics', 'Digital Advertising Creatives', 'Marketing Collateral & Promotional Assets', 'High-Resolution Production Files'],
-    processSteps: ['Design Brief & Concepting', 'Visual Draft Creation', 'Refinements & Iterations', 'Final Asset Delivery'],
-    idealFor: 'Brands needing high-quality, continuous visual creative production.'
-  },
-  {
-    id: 'branding',
-    title: 'Branding',
-    category: 'Design',
-    iconName: 'Award',
-    shortDescription: 'Comprehensive brand identity systems including logo design, typography, color palettes, brand guidelines, and visual assets.',
-    fullDescription: 'Establish a memorable, professional brand image. We build complete visual identity systems including custom logo concepts, curated color palettes, typography rules, social media kits, and brand guideline documentation.',
-    keyDeliverables: ['Custom Vector Logo Design (Multiple Formats)', 'Color Palette & Typography System', 'Brand Guidelines Book (PDF)', 'Social Media Branding Kit & Stationery'],
-    processSteps: ['Brand Discovery & Market Analysis', 'Logo Concept Sketches', 'Digital Vectoring & Palette Design', 'Complete Brand Style Guide Delivery'],
-    idealFor: 'Startups and established companies looking for a cohesive, premium brand presence.',
-    popular: true
-  },
-  {
-    id: 'video-editing',
-    title: 'Video Editing',
-    category: 'Content',
-    iconName: 'Video',
-    shortDescription: 'Professional video editing for short-form Reels, TikToks, YouTube content, and high-impact digital video ads.',
-    fullDescription: 'Engage viewers on video platforms with dynamic editing. We transform raw footage into compelling short-form Reels, TikToks, and YouTube Shorts featuring clean motion graphics, subtitles, sound design, and color grading.',
-    keyDeliverables: ['Short-Form Reels, Shorts & TikToks', 'Digital Video Ad Cutdowns', 'Dynamic Subtitles & Motion Graphics', 'Sound Design & Color Correction'],
-    processSteps: ['Footage Review & Storyboarding', 'Rough Cut & Pacing', 'Graphics, Captions & Audio Polish', 'Final High-Res Export'],
-    idealFor: 'Content creators, brands, and advertisers scaling video marketing campaigns.'
-  },
-  {
-    id: 'ai-solutions',
-    title: 'AI Solutions',
-    category: 'Development',
-    iconName: 'Sparkles',
-    shortDescription: 'Smart AI-powered workflows, automated content generation systems, and intelligent digital tools for modern productivity.',
-    fullDescription: 'Leverage the power of modern artificial intelligence for your business operations. We help integrate smart AI workflows, custom chatbot interfaces, and automated content frameworks to streamline processes and enhance digital engagement.',
-    keyDeliverables: ['AI Workflow Architecture & Strategy', 'Custom AI Prompting & Content Automation', 'Chatbot & Lead Assistant Integration', 'Team Training & Best Practice Guides'],
-    processSteps: ['Use-Case Assessment', 'Workflow Prototyping', 'Integration & Testing', 'Deployment & Handover'],
-    idealFor: 'Forward-thinking businesses looking to incorporate AI tools into their digital operations.',
-    popular: true
-  }
-];
-
 export const COURSES_DATA: Course[] = [
   {
     id: 'gohighlevel-crm-mastery',
@@ -258,12 +112,12 @@ export const COURSES_DATA: Course[] = [
     category: 'CRM & Automation',
     duration: '1 Month',
     certificate: true,
-    instructor: 'Benish',
+    instructor: 'Beenish',
     instructorRole: 'GoHighLevel & CRM Trainer',
     image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80',
-    price: 25,
-    pricePKR: 'PKR 5,000',
-    originalPricePKR: 'PKR 10,000',
+    price: 40,
+    pricePKR: 'PKR 10,000',
+    originalPricePKR: 'PKR 20,000',
     level: 'Beginner to Advanced',
     isPremium: false,
     badge: 'Practical Online Training',
@@ -308,13 +162,14 @@ export const COURSES_DATA: Course[] = [
     name: 'Social Media Marketing',
     subtitle: 'Practical SMM, Content Strategy, Page Growth & Meta Ads Training',
     category: 'Marketing',
-    duration: '1 Month',
+    duration: '25 Days',
     certificate: true,
-    instructor: 'Abeera Nadeem Bajwa',
+    instructor: 'Muhammad Gulam',
+    instructorRole: 'Social Media Strategist & Marketing Specialist',
     image: 'https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&w=800&q=80',
-    price: 15,
-    pricePKR: 'PKR 2,500',
-    originalPricePKR: 'PKR 5,000',
+    price: 25,
+    pricePKR: 'PKR 5,000',
+    originalPricePKR: 'PKR 10,000',
     level: 'Beginner to Advanced',
     isPremium: false,
     badge: 'Practical Skill Course',
@@ -350,40 +205,41 @@ export const COURSES_DATA: Course[] = [
   },
   {
     id: 'ebay-selling-ecommerce',
-    name: 'eBay Selling & Freelancing',
+    name: 'eBay',
     subtitle: 'Practical eBay Freelancing, Selling & Store Management Training',
     category: 'E-Commerce',
-    duration: '1 Month',
+    duration: '2 Months',
     certificate: true,
     instructor: 'Abeera Nadeem Bajwa',
+    instructorRole: 'E-Commerce Specialist',
     image: 'https://images.unsplash.com/photo-1556742049-0a670f4a4591?auto=format&fit=crop&w=800&q=80',
-    price: 25,
-    pricePKR: 'PKR 5,000',
-    originalPricePKR: 'PKR 10,000',
+    price: 40,
+    pricePKR: 'PKR 10,000',
+    originalPricePKR: 'PKR 20,000',
     level: 'Beginner to Advanced',
     isPremium: true,
-    badge: 'Practical Freelancing & Selling Training',
-    description: 'Comprehensive practical eBay freelancing and selling training. Learn eBay account setup and verification, international product hunting, listing SEO, foreign client handling, order fulfillment, selling strategies, and earning as an eBay virtual assistant or seller with full mentorship and professional certification.',
+    badge: 'Practical Selling Training',
+    description: 'Comprehensive practical eBay selling and virtual assistant training. Learn eBay account setup and verification, international product hunting, listing SEO, foreign client handling, order fulfillment, selling strategies, and earning as an eBay seller with full mentorship and professional certification.',
     highlights: [
-      'Practical eBay Freelancing & Selling Training',
+      'Practical eBay Selling Training',
       'eBay Account Setup & Verification Guidance',
       'International Product Research & High-Margin Hunting',
       'High-Converting Product Listings & SEO Titles',
       'Selling & Pricing Strategies for Maximum Margins',
       'Order Management, Packaging & Shipping Guidance',
-      'Client Acquisition for eBay VA Freelance Projects',
+      'Client Acquisition for eBay VA Projects',
       'Dedicated 1-on-1 Mentorship & WhatsApp Support',
       'Professional Verified Certificate Included'
     ],
     syllabus: [
-      'Practical eBay Freelancing & Selling Fundamentals',
+      'Practical eBay Selling Fundamentals',
       'eBay Business Account Creation & Verification Guidance',
       'International Product Research & High-Margin Hunting',
       'Optimized Item Titles, Descriptions & Listing SEO',
       'Winning Pricing Strategies & Profit Margin Calculations',
       'Order Management, Worldwide Shipping & Tracking Solutions',
       'Customer Support, Resolving Cases & Top Rated Status',
-      'Freelancing Strategies: Finding High-Ticket eBay VA Clients',
+      'Finding High-Ticket eBay VA Clients',
       'Dedicated 1-on-1 Mentorship & Lifetime WhatsApp Support',
       'Professional Certificate Included'
     ],
@@ -396,80 +252,63 @@ export const COURSES_DATA: Course[] = [
     ]
   },
   {
-    id: 'content-writing',
-    name: 'Content Writing',
-    category: 'Content',
-    duration: '1 Month',
-    certificate: true,
-    instructor: 'Abeera Nadeem Bajwa',
-    image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80',
-    price: 15,
-    pricePKR: 'PKR 2,500',
-    originalPricePKR: 'PKR 5,000',
-    level: 'Beginner to Advanced',
-    isPremium: false,
-    badge: 'Practical Skill Course',
-    description: 'Hands-on practical training in SEO blog writing, persuasive copywriting formulas, article structuring, client pitch proposals, and building a high-paying writing portfolio with personalized mentorship.',
-    highlights: [
-      'SEO Blog & Article Writing',
-      'Persuasive Sales Copywriting (AIDA/PAS)',
-      'Client Pitching & High-Converting Proposals',
-      'Live Portfolio Review & Feedback',
-      'Direct Instructor Mentorship via WhatsApp'
-    ],
-    syllabus: [
-      'SEO Content Writing & Keyword Integration',
-      'Persuasive Copywriting Formulas (AIDA, PAS)',
-      'Website Content, Landing Pages & Ad Copy',
-      'Client Pitching, Proposals & Cold Outreach',
-      'Portfolio Building & Live Review Sessions',
-      'Professional Certificate Included',
-      'Direct Instructor Mentorship via WhatsApp'
-    ]
-  },
-  {
-    id: 'wordpress-web-development',
-    name: 'WordPress Web Development',
+    id: 'full-stack-web-development',
+    name: 'Full Stack Web Development',
+    subtitle: 'Practical Frontend & Backend Web Development with React, Node.js & Databases',
     category: 'Development',
     duration: '1 Month',
     certificate: true,
-    instructor: 'Abeera Nadeem Bajwa',
+    instructor: 'Mehak',
+    instructorRole: 'Full Stack Web Developer',
     image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80',
-    price: 15,
-    pricePKR: 'PKR 2,500',
-    originalPricePKR: 'PKR 5,000',
+    price: 25,
+    pricePKR: 'PKR 5,000',
+    originalPricePKR: 'PKR 10,000',
     level: 'Beginner to Advanced',
     isPremium: false,
     badge: 'Practical Skill Course',
-    description: 'Master full-scale WordPress website creation, Elementor page builder, WooCommerce online store setup, speed optimization, and client project delivery without writing code.',
+    description: 'Master complete Full Stack Web Development from interactive frontend user interfaces to robust backend server logic and databases. Learn HTML5, CSS3, JavaScript (ES6+), React.js, Node.js, Express, databases, REST APIs, Git, and full-stack deployment with real projects and dedicated 1-on-1 mentorship.',
     highlights: [
-      'Domain, Hosting & WordPress Core Setup',
-      'Elementor Custom Design & Responsiveness',
-      'WooCommerce Online Store Configuration',
-      'Security, Speed Optimization & SEO Plugins',
-      'Client Website Handover & Freelance Guidance'
+      'HTML5, Modern CSS3 & Responsive UI Design',
+      'Modern JavaScript ES6+ & DOM Operations',
+      'React.js Components, State Management & Hooks',
+      'Node.js & Express Backend REST API Architecture',
+      'Database Operations & Dynamic Data Integration',
+      'Git Version Control & Full Stack Cloud Deployment',
+      'Direct Instructor Mentorship via WhatsApp',
+      'Professional Verified Certificate Included'
     ],
     syllabus: [
-      'Domain, Hosting & WordPress Core Setup',
-      'Elementor Pro Layouts & Mobile Responsiveness',
-      'WooCommerce Store Setup, Gateways & Products',
-      'Speed Optimization, Caching & Essential Security',
-      'Client Website Handover & Freelance Strategies',
+      'Web Fundamentals: Semantic HTML5, CSS3 & Flexbox/Grid',
+      'JavaScript ES6+: Async/Await, Fetch API & Modern Syntax',
+      'React.js: Components, State, Hooks & Tailwind Integration',
+      'Backend Architecture: Node.js & Express.js Servers',
+      'Database Modeling, CRUD Operations & RESTful Endpoints',
+      'Client-Server Integration, Form Handling & State Flow',
+      'Deployment on Cloud Platforms, Git Workflows & Final Project',
       'Professional Certificate Included',
       'Direct Instructor Mentorship via WhatsApp'
+    ],
+    targetStudents: [
+      'Students & Beginners wanting to become Full Stack Developers',
+      'Frontend Devs looking to learn Backend & Databases',
+      'Freelancers building modern dynamic web applications',
+      'Computer Science students seeking practical coding experience'
     ]
   },
   {
     id: 'graphic-designing',
-    name: 'Graphic Designing',
+    name: 'Graphic Design',
+    subtitle: 'Adobe Photoshop, Illustrator, Visual Branding & Commercial Creatives',
     category: 'Design',
-    duration: '1 Month',
+    duration: '25 Days',
     certificate: true,
-    instructor: 'Abeera Nadeem Bajwa',
+    instructor: 'Aysha Mehmood',
+    instructorRole: 'Graphic Designer & Visual Artist',
     image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80',
-    price: 15,
-    pricePKR: 'PKR 2,500',
-    originalPricePKR: 'PKR 5,000',
+    price: 25,
+    pricePKR: 'PKR 5,000',
+    originalPricePKR: 'PKR 10,000',
     level: 'Beginner to Advanced',
     isPremium: false,
     badge: 'Practical Skill Course',
@@ -489,51 +328,65 @@ export const COURSES_DATA: Course[] = [
       'Client Branding Guidelines & Print Asset Preparation',
       'Professional Certificate Included',
       'Direct Instructor Mentorship via WhatsApp'
+    ],
+    targetStudents: [
+      'Beginners & Aspiring Graphic Designers',
+      'Social Media Managers wanting custom graphics',
+      'Content Creators & Freelancers'
     ]
   },
   {
     id: 'canva-designing',
     name: 'Canva Designing',
+    subtitle: 'Social Media Carousels, Brand Kits, Presentation Decks & Commercial Visuals',
     category: 'Design',
     duration: '1 Month',
     certificate: true,
-    instructor: 'Abeera Nadeem Bajwa',
+    instructor: 'Meesha Shehzad',
+    instructorRole: 'Canva & Visual Brand Designer',
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
-    price: 15,
-    pricePKR: 'PKR 2,500',
-    originalPricePKR: 'PKR 5,000',
+    price: 25,
+    pricePKR: 'PKR 5,000',
+    originalPricePKR: 'PKR 10,000',
     level: 'Beginner to Advanced',
     isPremium: false,
     badge: 'Practical Skill Course',
-    description: 'Master Canva Pro to create stunning commercial social media carousels, business logos, advertising banners, brand identity kits, and client presentation decks with practical guidance.',
+    description: 'Master Canva to create commercial social media carousels, business logos, advertising banners, brand identity kits, and client presentation decks with practical guidance.',
     highlights: [
-      'Canva Pro Commercial Design Tools',
+      'Canva Commercial Design Tools',
       'High-Converting Social Media Carousels',
       'Brand Kits, Color Palettes & Logo Design',
       'Client Presentation Decks & eBooks',
-      'Freelance Design Portfolio & Mentorship'
+      'Design Portfolio & Mentorship'
     ],
     syllabus: [
-      'Canva Pro Architecture & Typography Pairing',
+      'Canva Architecture & Typography Pairing',
       'High-Converting Social Media Posts & Carousels',
       'Brand Kit Creation, Color Schemes & Logos',
       'Short Video, Reel & Animated Story Templates',
       'Client Presentation Decks, PDFs & Print Assets',
       'Professional Certificate Included',
       'Direct Instructor Mentorship via WhatsApp'
+    ],
+    targetStudents: [
+      'Students & Beginners',
+      'Social Media Managers & Marketers',
+      'Content Creators & Small Business Owners'
     ]
   },
   {
     id: 'pdf-designing-formatting',
-    name: 'PDF Designing & Formatting',
+    name: 'PDF Formatting & Designing',
+    subtitle: 'eBooks, Interactive Fillable Forms, Corporate Profiles & Lead Magnets',
     category: 'Design',
     duration: '1 Month',
     certificate: true,
-    instructor: 'Abeera Nadeem Bajwa',
+    instructor: 'Meesha Shehzad',
+    instructorRole: 'Document Specialist & Layout Designer',
     image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=800&q=80',
-    price: 15,
-    pricePKR: 'PKR 2,500',
-    originalPricePKR: 'PKR 5,000',
+    price: 25,
+    pricePKR: 'PKR 5,000',
+    originalPricePKR: 'PKR 10,000',
     level: 'Beginner to Advanced',
     isPremium: false,
     badge: 'Practical Skill Course',
@@ -543,7 +396,7 @@ export const COURSES_DATA: Course[] = [
       'Interactive Fillable PDF Forms & Checklists',
       'Corporate Catalog & Broadsheet Layouts',
       'Print & Web Compressed PDF Standards',
-      'Client Document Formatting & Freelance Work'
+      'Client Document Formatting Guidance'
     ],
     syllabus: [
       'Typography, Grid Systems & Visual Hierarchy',
@@ -553,23 +406,30 @@ export const COURSES_DATA: Course[] = [
       'Export Standards (Print Ready vs Web Compressed)',
       'Professional Certificate Included',
       'Direct Instructor Mentorship via WhatsApp'
+    ],
+    targetStudents: [
+      'Students & Virtual Assistants',
+      'Content Creators & Publishers',
+      'Document Editors & Designers'
     ]
   },
   {
     id: 'youtube-channel-growth',
-    name: 'YouTube Channel Creation & Growth',
+    name: 'YouTube Channel Creation',
+    subtitle: 'Niche Research, AI Scripting, High-CTR Thumbnails, SEO & Channel Growth',
     category: 'Content',
-    duration: '1 Month',
+    duration: '25 Days',
     certificate: true,
     instructor: 'Abeera Nadeem Bajwa',
+    instructorRole: 'Digital Content Specialist',
     image: 'https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=800&q=80',
-    price: 15,
-    pricePKR: 'PKR 2,500',
-    originalPricePKR: 'PKR 5,000',
+    price: 25,
+    pricePKR: 'PKR 5,000',
+    originalPricePKR: 'PKR 10,000',
     level: 'Beginner to Advanced',
     isPremium: false,
     badge: 'Practical Skill Course',
-    description: 'Complete roadmap to launch, manage, and scale high-yielding YouTube channels with niche selection, AI scriptwriting, viral thumbnail design, SEO tags, and monetization guidance.',
+    description: 'Complete practical roadmap to launch, manage, and scale high-yielding YouTube channels with niche selection, AI scriptwriting, viral thumbnail design, SEO tags, and channel monetization guidance.',
     highlights: [
       'Profitable Niche Selection & Channel Setup',
       'Scriptwriting & AI Voiceover Workflows',
@@ -585,52 +445,11 @@ export const COURSES_DATA: Course[] = [
       'Channel Monetization, Sponsorships & Affiliate Revenue',
       'Professional Certificate Included',
       'Direct Instructor Mentorship via WhatsApp'
-    ]
-  },
-  {
-    id: 'fiverr-freelancing',
-    name: 'Fiverr Freelancing',
-    subtitle: 'Practical Fiverr Freelancing, Gig Setup, Client Hunting & Earning Strategies',
-    category: 'Freelancing',
-    duration: '1 Month',
-    certificate: true,
-    instructor: 'Abeera Nadeem Bajwa',
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
-    price: 25,
-    pricePKR: 'PKR 5,000',
-    originalPricePKR: 'PKR 10,000',
-    level: 'Beginner to Advanced',
-    isPremium: false,
-    badge: 'Practical Skill Course',
-    description: 'Practical Fiverr freelancing training covering professional profile and gig setup, algorithm ranking, foreign client hunting, proposal writing, order delivery excellence, and freelancing growth strategies with direct mentorship and verified certificate.',
-    highlights: [
-      'Practical Fiverr Freelancing Training',
-      'Profile & High-Ranking Gig Setup',
-      'Niche Selection & Low-Competition Keyword SEO',
-      'International Client Hunting & Custom Offers',
-      'Winning Freelancing Strategies & Proposal Crafting',
-      'Order Delivery Excellence & 5-Star Reviews',
-      'Roadmap to Level 1 & Level 2 Seller Status',
-      'Dedicated 1-on-1 Mentorship & WhatsApp Guidance',
-      'Professional Verified Certificate Included'
-    ],
-    syllabus: [
-      'Fiverr Algorithm & Keyword Research Mastery',
-      'Complete Profile Creation & High-Ranking Gig Setup',
-      'Gig Video, Portfolio & Thumbnail Design for High CTR',
-      'International Client Hunting & Foreign Buyer Communication',
-      'Winning Proposals, Custom Offers & Up-Selling',
-      'Order Delivery Excellence, Revision Handling & 5-Star Reviews',
-      'Scaling Strategies to Reach Level 1 & Level 2 Seller Badges',
-      'Direct 1-on-1 Mentorship via WhatsApp',
-      'Professional Verified Certificate Included'
     ],
     targetStudents: [
-      'Beginners & Students',
-      'Skill Holders wanting to Freelance',
-      'Graphic Designers & Writers',
-      'Web Developers & Marketers',
-      'Anyone wanting to earn from Fiverr'
+      'Beginners wanting to start YouTube channels',
+      'Content Creators & Video Editors',
+      'Students looking for online earning through YouTube'
     ]
   }
 ];
@@ -674,42 +493,6 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
   }
 ];
 
-export const BLOG_POSTS: BlogPost[] = [
-  {
-    id: 'post-meta-ads-2026',
-    title: 'Meta Ads Scaling Blueprint for 2026: Achieving 4x+ ROAS',
-    category: 'Digital Marketing',
-    date: 'August 2026',
-    readTime: '6 min read',
-    author: 'Abeera Nadeem Bajwa',
-    image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
-    snippet: 'Learn how to structure your Facebook & Instagram ad account in 2026 with CAPI, advantage+ budgets, and dynamic video creatives.',
-    content: [
-      'In 2026, Meta advertising requires a creative-first mindset. Algorithms now rely heavily on video context and user intent rather than narrow interest stacks.',
-      'Key Pillar 1: Conversions API (CAPI) Integration - Ensure first-party data tracking is active to prevent pixel signal loss.',
-      'Key Pillar 2: UGC Video Creatives - Short hook within the first 3 seconds dramatically lowers CPMs.',
-      'Key Pillar 3: Broad Targeting with Advantage+ Shopping Campaigns.'
-    ],
-    tags: ['Meta Ads', 'E-Commerce', 'ROAS', 'Growth']
-  },
-  {
-    id: 'post-seo-gemini',
-    title: 'How to Optimize Your Website for AI Search Engines & Google Gemini',
-    category: 'SEO Strategy',
-    date: 'August 2026',
-    readTime: '8 min read',
-    author: 'Abeera Nadeem Bajwa',
-    image: 'https://images.unsplash.com/photo-1571721795195-a2ca2d3370a9?auto=format&fit=crop&w=800&q=80',
-    snippet: 'Discover Generative Engine Optimization (GEO) strategies to ensure your business appears in AI answers.',
-    content: [
-      'AI search engine overviews now synthesize content directly from high-authority sources.',
-      'To rank in AI summaries, structure your articles with clear direct answers, bulleted lists, schema markup, and verifiable data citations.',
-      'Always focus on author authority, clear entity definitions, and actionable structured headings.'
-    ],
-    tags: ['SEO', 'AI Search', 'Google Gemini', 'GEO']
-  }
-];
-
 export const TESTIMONIALS_DATA: Testimonial[] = [
   {
     id: 'test-1',
@@ -745,11 +528,11 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     id: 'test-4',
     clientName: 'Zainab Ahmed',
     role: 'Graphic Design Student',
-    company: 'Fiverr Level 1 Seller',
+    company: 'Professional Freelance Designer',
     avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
-    content: 'I learned Photoshop, Illustrator, and Canva from scratch. The practical assignments gave me the confidence to launch my Fiverr gig. The lifetime recordings are super helpful!',
+    content: 'I learned Photoshop, Illustrator, and Canva from scratch. The practical assignments gave me the confidence to launch my design career. The lifetime recordings and mentor support are super helpful!',
     rating: 5,
-    results: 'Level 1 Seller on Fiverr'
+    results: 'Top-Rated Freelance Designer'
   }
 ];
 
@@ -757,7 +540,7 @@ export const FAQ_DATA: FAQItem[] = [
   {
     id: 'faq-1',
     question: 'What is the duration of Nexovia Academy courses?',
-    answer: 'All our professional skills training courses at Nexovia Academy have a duration of 1 Month. They are designed as fast-track, high-density practical programs with live interactive classes and recorded lectures.',
+    answer: 'Our professional skills courses range from 25 Days to 2 Months depending on the subject depth (such as 25 Days for Graphic Design, Social Media Marketing & YouTube, 1 Month for Full Stack Web Dev, GHL, Canva & PDF Formatting, and 2 Months for eBay). They are designed as fast-track, practical programs with live classes and hands-on guidance.',
     category: 'Courses'
   },
   {
@@ -768,9 +551,9 @@ export const FAQ_DATA: FAQItem[] = [
   },
   {
     id: 'faq-3',
-    question: 'How do I enroll in a course or request an agency service?',
-    answer: 'You can enroll directly by clicking "Enroll Now on WhatsApp" on any course card or contacting us directly on WhatsApp at +92 347 6811866 for instant enrollment assistance.',
-    category: 'General'
+    question: 'How do I enroll in a course?',
+    answer: 'You can enroll directly by clicking "Enroll Now" on any course card to submit your registration form, or contacting us directly on WhatsApp at +92 347 6811866 for instant enrollment assistance.',
+    category: 'Courses'
   },
   {
     id: 'faq-4',
@@ -783,12 +566,6 @@ export const FAQ_DATA: FAQItem[] = [
     question: 'Are the classes conducted online?',
     answer: 'Yes, 100% of our classes are held online. Students receive access to live interactive sessions, Q&A support, and lifetime access to course recordings.',
     category: 'Courses'
-  },
-  {
-    id: 'faq-6',
-    question: 'What services does Nexovia Digital agency offer?',
-    answer: 'We offer Website Development, Landing Page Design, WordPress Development, SEO Services, Meta Ads Management, Google Ads Management, Social Media Management, Graphic Design, Logo Design, Brand Identity Design, Content Writing, Video Editing, and Business Consultation.',
-    category: 'Services'
   },
   {
     id: 'faq-7',

@@ -26,7 +26,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onEnrollCourse }
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const categories = ['All', 'Marketing', 'CRM & Automation', 'E-Commerce', 'Development', 'Design', 'Content', 'Freelancing'];
+  const categories = ['All', 'Marketing', 'CRM & Automation', 'E-Commerce', 'Development', 'Design', 'Content'];
 
   const filteredCourses = COURSES_DATA.filter((course) => {
     const matchesCategory = selectedCategory === 'All' || course.category === selectedCategory;

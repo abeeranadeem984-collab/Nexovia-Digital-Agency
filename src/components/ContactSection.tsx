@@ -1,39 +1,59 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Send, CheckCircle2, MessageSquare, Clock, Map, Share2 } from 'lucide-react';
-import { COMPANY_INFO } from '../data/agencyData';
+import { Phone, Mail, MapPin, Send, CheckCircle2, MessageSquare, Share2 } from 'lucide-react';
+import { COMPANY_INFO, COURSES_DATA } from '../data/agencyData';
+import { submitStudentForm } from '../utils/emailNotification';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
     phone: '',
-    selection: 'Digital Marketing Course',
+    selection: COURSES_DATA[0]?.name || 'GoHighLevel & CRM Mastery',
     message: '',
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.fullName.trim() || !formData.email.trim() || !formData.phone.trim()) {
+      setErrorMessage('Please fill in your name, email address, and phone/WhatsApp number.');
+      return;
+    }
 
-    const mailSubject = encodeURIComponent(`[Website Contact] ${formData.selection} - ${formData.fullName}`);
-    const mailBody = encodeURIComponent(
-      `Full Name: ${formData.fullName}\nEmail Address: ${formData.email}\nPhone / WhatsApp: ${formData.phone || 'N/A'}\nCourse/Service Selected: ${formData.selection}\n\nMessage:\n${formData.message}`
-    );
-    
-    window.open(`mailto:${COMPANY_INFO.email}?subject=${mailSubject}&body=${mailBody}`, '_blank');
+    setIsSubmitting(true);
+    setErrorMessage('');
 
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
+    const matchedCourse = COURSES_DATA.find((c) => c.name === formData.selection);
+
+    try {
+      await submitStudentForm({
+        studentName: formData.fullName.trim(),
+        studentEmail: formData.email.trim(),
+        studentPhone: formData.phone.trim(),
+        courseName: formData.selection,
+        courseDuration: matchedCourse?.duration || 'N/A',
+        courseFee: matchedCourse?.pricePKR || 'Inquiry',
+        message: formData.message.trim(),
+        source: 'Website Contact & Enrollment Form',
+      });
+
+      setSubmitted(true);
       setFormData({
         fullName: '',
         email: '',
         phone: '',
-        selection: 'Digital Marketing Course',
+        selection: COURSES_DATA[0]?.name || 'GoHighLevel & CRM Mastery',
         message: '',
       });
-    }, 6000);
+      setTimeout(() => setSubmitted(false), 8000);
+    } catch {
+      setErrorMessage('Failed to send your inquiry. Please try again or contact us on WhatsApp.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleWhatsAppDirect = () => {
@@ -185,10 +205,10 @@ export const ContactSection: React.FC = () => {
           <div className="lg:col-span-7 bg-gray-50/90 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-800 rounded-3xl p-6 sm:p-10 shadow-xl space-y-6 backdrop-blur-sm">
             <div>
               <h3 className="font-heading text-2xl font-bold text-gray-900 dark:text-white">
-                Enroll or Request Service
+                Enroll in a Course or Send Inquiry
               </h3>
               <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1 font-sans">
-                Select your preferred course or agency service to get instant details and enrollment guidance.
+                Select your preferred course to receive instant details and enrollment guidance directly from our team.
               </p>
             </div>
 
@@ -230,10 +250,11 @@ export const ContactSection: React.FC = () => {
                 {/* PHONE */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold uppercase text-gray-700 dark:text-gray-300">
-                    Phone Number
+                    WhatsApp / Phone Number *
                   </label>
                   <input
                     type="tel"
+                    required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="e.g. +92 347 6811866"
@@ -241,51 +262,24 @@ export const ContactSection: React.FC = () => {
                   />
                 </div>
 
-                {/* SELECT COURSE OR SERVICE */}
+                {/* SELECT COURSE */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold uppercase text-gray-700 dark:text-gray-300">
-                    Select Course or Service *
+                    Select Course *
                   </label>
                   <select
                     value={formData.selection}
                     onChange={(e) => setFormData({ ...formData, selection: e.target.value })}
                     className="w-full px-4 py-3 text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl focus:outline-none focus:border-blue-500 text-gray-900 dark:text-white font-sans"
                   >
-                    <optgroup label="Paid Courses (1 Month)">
-                      <option value="GoHighLevel & CRM Course">GoHighLevel & CRM (PKR 5,000)</option>
-                      <option value="eBay Course">eBay Selling & Freelancing (PKR 5,000)</option>
-                      <option value="Fiverr Freelancing Course">Fiverr Freelancing (PKR 5,000)</option>
-                      <option value="Social Media Marketing Course">Social Media Marketing (PKR 2,500)</option>
-                      <option value="Content Writing Course">Content Writing (PKR 2,500)</option>
-                      <option value="WordPress Course">WordPress Web Development (PKR 2,500)</option>
-                      <option value="Graphic Designing Course">Graphic Designing (PKR 2,500)</option>
-                      <option value="Canva Masterclass Course">Canva Designing (PKR 2,500)</option>
-                      <option value="PDF Designing Course">PDF Designing & Formatting (PKR 2,500)</option>
-                      <option value="YouTube Course">YouTube Channel Creation & Growth (PKR 2,500)</option>
-                      <option value="Digital Marketing Course">Digital Marketing</option>
-                      <option value="Meta Ads Course">Meta Ads</option>
-                      <option value="Google Ads Course">Google Ads</option>
-                      <option value="SEO Course">SEO</option>
-                      <option value="Web Development Course">Web Development</option>
-                      <option value="Upwork Freelancing Course">Upwork Freelancing</option>
-                      <option value="Amazon VA Course">Amazon VA</option>
-                      <option value="Video Editing Course">Video Editing</option>
+                    <optgroup label="Academy Courses">
+                      {COURSES_DATA.map((course) => (
+                        <option key={course.id} value={course.name}>
+                          {course.name} ({course.pricePKR})
+                        </option>
+                      ))}
                     </optgroup>
-                    <optgroup label="Agency Services">
-                      <option value="Website Development Service">Website Development</option>
-                      <option value="Landing Page Design Service">Landing Page Design</option>
-                      <option value="WordPress Development Service">WordPress Development</option>
-                      <option value="SEO Services">SEO Services</option>
-                      <option value="Meta Ads Management Service">Meta Ads Management</option>
-                      <option value="Google Ads Management Service">Google Ads Management</option>
-                      <option value="Social Media Management Service">Social Media Management</option>
-                      <option value="Graphic Design Service">Graphic Design</option>
-                      <option value="Logo Design Service">Logo Design</option>
-                      <option value="Brand Identity Design Service">Brand Identity Design</option>
-                      <option value="Content Writing Service">Content Writing</option>
-                      <option value="Video Editing Service">Video Editing</option>
-                      <option value="Business Consultation Service">Business Consultation</option>
-                    </optgroup>
+                    <option value="General Inquiry">General Inquiry</option>
                   </select>
                 </div>
               </div>
@@ -305,20 +299,27 @@ export const ContactSection: React.FC = () => {
                 ></textarea>
               </div>
 
+              {errorMessage && (
+                <div className="p-3 text-xs bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 rounded-xl">
+                  {errorMessage}
+                </div>
+              )}
+
               {/* SUBMIT BUTTON */}
               <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-6 py-3.5 text-sm font-extrabold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2"
+                  disabled={isSubmitting}
+                  className="w-full sm:w-auto px-6 py-3.5 text-sm font-extrabold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Submit Inquiry</span>
+                  <span>{isSubmitting ? 'Sending Inquiry...' : 'Submit Inquiry'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleWhatsAppDirect}
-                  className="w-full sm:w-auto px-6 py-3.5 text-sm font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 hover:bg-emerald-100 rounded-xl transition-all flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-6 py-3.5 text-sm font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 hover:bg-emerald-100 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>WhatsApp Inquiry</span>
@@ -328,7 +329,7 @@ export const ContactSection: React.FC = () => {
               {submitted && (
                 <div className="p-4 rounded-xl bg-emerald-950/90 border border-emerald-700 text-emerald-200 text-xs sm:text-sm font-semibold flex items-center gap-2 animate-in fade-in duration-200">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                  <span>Thank you! Your inquiry has been generated. We will respond promptly.</span>
+                  <span>Thank you! Your enrollment request has been received. Our team will contact you shortly.</span>
                 </div>
               )}
 

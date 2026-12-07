@@ -1,25 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { PageTab, Service, Course, PortfolioItem, BlogPost } from './types';
+import { PageTab, Course, PortfolioItem } from './types';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { MetricsSection } from './components/MetricsSection';
 import { TrustSection } from './components/TrustSection';
 import { AboutSection } from './components/AboutSection';
-import { ServicesSection } from './components/ServicesSection';
 import { CoursesSection } from './components/CoursesSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { BlogSection } from './components/BlogSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import {
-  ServiceDetailModal,
   CourseEnrollmentModal,
   ConsultationModal,
   VideoPlayerModal,
   ProjectDetailModal,
-  BlogArticleModal,
   AdmissionsDashboardModal,
 } from './components/Modals';
 import { LegalModals } from './components/LegalModals';
@@ -30,12 +26,10 @@ export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(true);
 
   // MODAL STATES
-  const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [isConsultationOpen, setIsConsultationOpen] = useState<boolean>(false);
   const [isVideoOpen, setIsVideoOpen] = useState<boolean>(false);
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
-  const [selectedBlog, setSelectedBlog] = useState<BlogPost | null>(null);
   const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | null>(null);
   const [isAdmissionsOpen, setIsAdmissionsOpen] = useState<boolean>(false);
 
@@ -59,10 +53,8 @@ export default function App() {
     const sectionMap: Record<PageTab, string> = {
       home: 'hero-section',
       about: 'about-section',
-      services: 'services-section',
       courses: 'courses-section',
       portfolio: 'portfolio-section',
-      blog: 'blog-section',
       faq: 'faq-section',
       contact: 'contact-section',
     };
@@ -111,12 +103,6 @@ export default function App() {
           openConsultationModal={() => setIsConsultationOpen(true)}
         />
 
-        {/* SERVICES SECTION */}
-        <ServicesSection
-          onSelectService={(srv) => setSelectedService(srv)}
-          openConsultationModal={() => setIsConsultationOpen(true)}
-        />
-
         {/* PORTFOLIO & CASE STUDIES SECTION */}
         <PortfolioSection
           onSelectProject={(proj) => setSelectedProject(proj)}
@@ -129,11 +115,6 @@ export default function App() {
 
         {/* TESTIMONIALS & REVIEWS SECTION */}
         <TestimonialsSection />
-
-        {/* BLOG & INSIGHTS SECTION */}
-        <BlogSection
-          onSelectPost={(post) => setSelectedBlog(post)}
-        />
 
         {/* FREQUENTLY ASKED QUESTIONS */}
         <FaqSection
@@ -152,12 +133,6 @@ export default function App() {
       />
 
       {/* INTERACTIVE MODALS */}
-      <ServiceDetailModal
-        service={selectedService}
-        onClose={() => setSelectedService(null)}
-        openConsultationModal={() => setIsConsultationOpen(true)}
-      />
-
       <CourseEnrollmentModal
         course={selectedCourse}
         onClose={() => setSelectedCourse(null)}
@@ -182,12 +157,6 @@ export default function App() {
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
-      />
-
-      <BlogArticleModal
-        post={selectedBlog}
-        onClose={() => setSelectedBlog(null)}
-        openConsultationModal={() => setIsConsultationOpen(true)}
       />
 
       <LegalModals

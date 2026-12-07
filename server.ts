@@ -1,6 +1,8 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
+import nodemailer from 'nodemailer';
 import { createServer as createViteServer } from 'vite';
 
 const app = express();
@@ -39,6 +41,83 @@ function saveEnrollments(enrollments: any[]) {
   }
 }
 
+const OWNER_EMAIL = process.env.OWNER_EMAIL || 'abeeranadeem984@gmail.com';
+
+async function sendOwnerNotificationEmail(enrollment: any): Promise<boolean> {
+  const smtpUser = process.env.SMTP_USER;
+  const smtpPass = process.env.SMTP_PASS;
+
+  if (!smtpUser || !smtpPass) {
+    return false;
+  }
+
+  try {
+    const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
+    const smtpPort = Number(process.env.SMTP_PORT || 465);
+
+    const transporter = nodemailer.createTransport({
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpPort === 465,
+      auth: {
+        user: smtpUser,
+        pass: smtpPass,
+      },
+    });
+
+    const textBody = [
+      'New Student Form Submission - Nexovia Digital',
+      '--------------------------------------------------',
+      `Student Name: ${enrollment.studentName}`,
+      `Email Address: ${enrollment.studentEmail}`,
+      `WhatsApp / Phone: ${enrollment.studentPhone}`,
+      `Selected Course: ${enrollment.courseName}`,
+      `Course Fee: ${enrollment.courseFee}`,
+      `Course Duration: ${enrollment.courseDuration}`,
+      `Message: ${enrollment.message || 'N/A'}`,
+      `Source: ${enrollment.source}`,
+      `Submitted At (PKT): ${enrollment.registrationDateFormatted}`,
+      `Submission ID: ${enrollment.id}`,
+    ].join('\n');
+
+    const htmlBody = `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+        <div style="background: #1d4ed8; color: #ffffff; padding: 20px;">
+          <h2 style="margin: 0; font-size: 20px;">New Student Form Submission</h2>
+          <p style="margin: 4px 0 0; font-size: 13px; opacity: 0.9;">Nexovia Digital Academy</p>
+        </div>
+        <div style="padding: 20px; background: #ffffff; color: #0f172a;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Student Name:</td><td style="padding: 8px 0;">${enrollment.studentName}</td></tr>
+            <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Email Address:</td><td style="padding: 8px 0;">${enrollment.studentEmail}</td></tr>
+            <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">WhatsApp / Phone:</td><td style="padding: 8px 0;">${enrollment.studentPhone}</td></tr>
+            <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Selected Course:</td><td style="padding: 8px 0; font-weight: bold; color: #1d4ed8;">${enrollment.courseName}</td></tr>
+            <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Course Fee:</td><td style="padding: 8px 0;">${enrollment.courseFee}</td></tr>
+            <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Duration:</td><td style="padding: 8px 0;">${enrollment.courseDuration}</td></tr>
+            <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Message:</td><td style="padding: 8px 0;">${enrollment.message || 'No additional message'}</td></tr>
+            <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Submitted At:</td><td style="padding: 8px 0;">${enrollment.registrationDateFormatted}</td></tr>
+          </table>
+        </div>
+      </div>
+    `;
+
+    await transporter.sendMail({
+      from: `"Nexovia Digital" <${smtpUser}>`,
+      to: OWNER_EMAIL,
+      replyTo: enrollment.studentEmail,
+      subject: `[Nexovia Digital] New Form Submission: ${enrollment.courseName} - ${enrollment.studentName}`,
+      text: textBody,
+      html: htmlBody,
+    });
+
+    console.log(`[SMTP EMAIL SENT TO OWNER]: ${OWNER_EMAIL}`);
+    return true;
+  } catch (emailErr) {
+    console.error('Failed to send SMTP notification email:', emailErr);
+    return false;
+  }
+}
+
 // =========================================
 // API ROUTES
 // =========================================
@@ -46,7 +125,7 @@ function saveEnrollments(enrollments: any[]) {
 // 1. POST /api/enrollments - Submit Course Registration
 app.post('/api/enrollments', async (req, res) => {
   try {
-    const { studentName, studentEmail, studentPhone, courseName, courseDuration, courseFee, message } = req.body;
+    const { studentName, studentEmail, studentPhone, courseName, courseDuration, courseFee, message, source } = req.body;
 
     if (!studentName || !studentEmail || !studentPhone || !courseName) {
       return res.status(400).json({
@@ -72,7 +151,7 @@ app.post('/api/enrollments', async (req, res) => {
         timeStyle: 'short',
       }),
       status: 'Pending Payment Contact',
-      source: 'Nexovia Academy Live Registration',
+      source: source ? String(source).trim() : 'Nexovia Academy Live Registration',
     };
 
     // Save to persistent file
@@ -112,11 +191,11 @@ app.post('/api/enrollments', async (req, res) => {
       }
     }
 
-    // Owner notification log
-    console.log(`[EMAIL NOTIFICATION QUEUED FOR OWNER]: abeeranadeem984@gmail.com`);
+    const emailSentViaServer = await sendOwnerNotificationEmail(newEnrollment);
 
     return res.status(200).json({
       success: true,
+      emailSentViaServer,
       message: 'Thank you! Your enrollment request has been received. Our team will contact you shortly.',
       enrollment: newEnrollment,
     });

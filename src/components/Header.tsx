@@ -21,7 +21,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   const navItems: { id: string; label: string; tab: PageTab }[] = [
     { id: 'nav-home', label: 'Home', tab: 'home' },
-    { id: 'nav-services', label: 'Services', tab: 'services' },
     { id: 'nav-courses', label: 'Courses', tab: 'courses' },
     { id: 'nav-about', label: 'About', tab: 'about' },
     { id: 'nav-why-us', label: 'Why Us', tab: 'about' },

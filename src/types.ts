@@ -1,25 +1,10 @@
 export type PageTab =
   | 'home'
   | 'about'
-  | 'services'
   | 'courses'
   | 'portfolio'
-  | 'blog'
   | 'faq'
   | 'contact';
-
-export interface Service {
-  id: string;
-  title: string;
-  category: 'Marketing' | 'Development' | 'Design' | 'Content' | 'Strategy';
-  iconName: string;
-  shortDescription: string;
-  fullDescription: string;
-  keyDeliverables: string[];
-  processSteps: string[];
-  idealFor: string;
-  popular?: boolean;
-}
 
 export interface Course {
   id: string;
@@ -56,19 +41,6 @@ export interface PortfolioItem {
   solution: string;
 }
 
-export interface BlogPost {
-  id: string;
-  title: string;
-  category: string;
-  date: string;
-  readTime: string;
-  author: string;
-  image: string;
-  snippet: string;
-  content: string[];
-  tags: string[];
-}
-
 export interface Testimonial {
   id: string;
   clientName: string;
@@ -84,7 +56,7 @@ export interface FAQItem {
   id: string;
   question: string;
   answer: string;
-  category: 'General' | 'Services' | 'Blog' | 'Courses' | 'Billing';
+  category: 'General' | 'E-Commerce' | 'Courses' | 'Billing';
 }
 
 export interface InquiryFormData {

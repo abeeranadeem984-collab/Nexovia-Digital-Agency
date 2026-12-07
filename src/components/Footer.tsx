@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Send, ArrowUp, ShieldCheck, FileText, Share2, GraduationCap } from 'lucide-react';
 import { PageTab } from '../types';
-import { COMPANY_INFO, MANAGER_INFO, COURSES_DATA, SERVICES_DATA } from '../data/agencyData';
+import { COMPANY_INFO, COURSES_DATA } from '../data/agencyData';
 import { NexoviaLogo } from './NexoviaLogo';
 
 interface FooterProps {
@@ -33,7 +33,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, openLegalModal, op
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-80"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           
           {/* COL 1: AGENCY PROFILE */}
           <div className="lg:col-span-2 space-y-4">
@@ -49,10 +49,6 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, openLegalModal, op
               <div>
                 <span className="text-gray-500">Founder & Managing Director:</span>{' '}
                 <strong className="text-gray-200 font-bold">{COMPANY_INFO.owner}</strong>
-              </div>
-              <div>
-                <span className="text-gray-500">Agency Manager:</span>{' '}
-                <strong className="text-emerald-400 font-bold">{MANAGER_INFO.name}</strong>
               </div>
             </div>
 
@@ -99,40 +95,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, openLegalModal, op
             </div>
           </div>
 
-          {/* COL 2: DIGITAL SERVICES */}
-          <div className="space-y-3">
-            <h3 className="font-heading text-xs font-extrabold text-white uppercase tracking-wider">
-              Digital Services
-            </h3>
-            <ul className="space-y-1.5 text-xs font-medium text-gray-400">
-              {SERVICES_DATA.slice(0, 6).map((s) => (
-                <li key={s.id}>
-                  <button
-                    onClick={() => {
-                      setActiveTab('services');
-                      scrollToTop();
-                    }}
-                    className="hover:text-blue-400 transition-colors text-left truncate max-w-full block"
-                  >
-                    • {s.title}
-                  </button>
-                </li>
-              ))}
-              <li>
-                <button
-                  onClick={() => {
-                    setActiveTab('services');
-                    scrollToTop();
-                  }}
-                  className="text-blue-400 font-bold hover:underline pt-1 block"
-                >
-                  View All 11 Services →
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* COL 3: PROFESSIONAL COURSES */}
+          {/* COL 2: PROFESSIONAL COURSES */}
           <div className="space-y-3">
             <h3 className="font-heading text-xs font-extrabold text-white uppercase tracking-wider">
               Professional Courses

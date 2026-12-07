@@ -11,7 +11,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ openConsultationModal })
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const categories = ['All', 'General', 'Services', 'E-Commerce', 'Courses', 'Billing'];
+  const categories = ['All', 'General', 'E-Commerce', 'Courses', 'Billing'];
 
   const filteredFaqs = FAQS_DATA.filter((faq) => {
     const matchesCategory = selectedCategory === 'All' || faq.category === selectedCategory;
